@@ -153,6 +153,19 @@ body::before {
   border-top: 1px solid rgba(148, 163, 184, 0.35);
 }
 
+.movie-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  height: 100%;
+}
+
+.movie-card-link:hover .card,
+.movie-card-link:focus-visible .card {
+  transform: translateY(-4px);
+  transition: transform 0.2s ease;
+}
+
 /* Formulaire de filtre : texte blanc sur fond sombre */
 .filter-section .form-label {
   color: #e5e7eb !important;
@@ -211,6 +224,20 @@ body::before {
 .add-section .form-control[readonly] {
   color: #334155 !important;
   background-color: #e2e8f0 !important;
+}
+
+.movie-detail img {
+  width: 100%;
+  object-fit: cover;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.movie-trailer iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #000;
 }
 
 @media (max-width: 576px) {

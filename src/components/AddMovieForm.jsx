@@ -11,7 +11,8 @@ export default function AddMovieForm({ onAdd, onCancel }) {
     title: "",
     description: "",
     posterURL: "",
-    rating: ""
+    rating: "",
+    trailer: ""
   });
   const [validated, setValidated] = useState(false);
 
@@ -29,7 +30,7 @@ export default function AddMovieForm({ onAdd, onCancel }) {
       return;
     }
     onAdd(form);
-    setForm({ title: "", description: "", posterURL: "", rating: "" });
+    setForm({ title: "", description: "", posterURL: "", rating: "", trailer: "" });
     setValidated(false);
   };
 
@@ -81,6 +82,22 @@ export default function AddMovieForm({ onAdd, onCancel }) {
             />
             <Form.Control.Feedback type="invalid">
               Une URL valide est requise.
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          <Form.Group className="mb-3" controlId="trailer">
+            <Form.Label>Trailer (URL intégrée)</Form.Label>
+            <Form.Control
+              name="trailer"
+              type="url"
+              placeholder="https://www.youtube.com/embed/..."
+              value={form.trailer}
+              onChange={handleChange}
+              required
+            />
+            <Form.Text>Utilisez un lien d'intégration YouTube ou Vimeo.</Form.Text>
+            <Form.Control.Feedback type="invalid">
+              Fournissez l'URL de la bande-annonce.
             </Form.Control.Feedback>
           </Form.Group>
 
